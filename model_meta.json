@@ -1,0 +1,623 @@
+{
+  "best_model": "Random Forest",
+  "best_params": {
+    "clf__max_depth": null,
+    "clf__min_samples_leaf": 1,
+    "clf__n_estimators": 200
+  },
+  "best_params_all": [
+    {
+      "Model": "Logistic Regression",
+      "Parameter": "{'C': 10}"
+    },
+    {
+      "Model": "KNN",
+      "Parameter": "{'n_neighbors': 15, 'weights': 'distance'}"
+    },
+    {
+      "Model": "Decision Tree",
+      "Parameter": "{'max_depth': 10, 'min_samples_leaf': 1}"
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Parameter": "{'C': 1, 'gamma': 'scale'}"
+    },
+    {
+      "Model": "Random Forest",
+      "Parameter": "{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}"
+    },
+    {
+      "Model": "Hist Gradient Boosting",
+      "Parameter": "{'learning_rate': 0.05, 'max_depth': None}"
+    }
+  ],
+  "sklearn_version": "1.6.1",
+  "target": "Weather Type",
+  "classes": [
+    "Cloudy",
+    "Rainy",
+    "Snowy",
+    "Sunny"
+  ],
+  "num_features": [
+    "Temperature",
+    "Humidity",
+    "Wind Speed",
+    "Precipitation (%)",
+    "Atmospheric Pressure",
+    "UV Index",
+    "Visibility (km)"
+  ],
+  "cat_features": [
+    "Cloud Cover",
+    "Season",
+    "Location"
+  ],
+  "cleaning_rules": {
+    "clip": {
+      "Humidity": [
+        0,
+        100
+      ],
+      "Precipitation (%)": [
+        0,
+        100
+      ]
+    },
+    "invalid_to_nan": {
+      "Temperature": [
+        -60,
+        60
+      ]
+    }
+  },
+  "num_ranges": {
+    "Temperature": {
+      "min": -25.0,
+      "max": 60.0,
+      "median": 21.0
+    },
+    "Humidity": {
+      "min": 20.0,
+      "max": 100.0,
+      "median": 70.0
+    },
+    "Wind Speed": {
+      "min": 0.0,
+      "max": 48.5,
+      "median": 9.0
+    },
+    "Precipitation (%)": {
+      "min": 0.0,
+      "max": 100.0,
+      "median": 58.0
+    },
+    "Atmospheric Pressure": {
+      "min": 800.12,
+      "max": 1199.21,
+      "median": 1007.65
+    },
+    "UV Index": {
+      "min": 0.0,
+      "max": 14.0,
+      "median": 3.0
+    },
+    "Visibility (km)": {
+      "min": 0.0,
+      "max": 20.0,
+      "median": 5.0
+    }
+  },
+  "cat_options": {
+    "Cloud Cover": [
+      "clear",
+      "cloudy",
+      "overcast",
+      "partly cloudy"
+    ],
+    "Season": [
+      "Autumn",
+      "Spring",
+      "Summer",
+      "Winter"
+    ],
+    "Location": [
+      "coastal",
+      "inland",
+      "mountain"
+    ]
+  },
+  "class_distribution": {
+    "Rainy": 3300,
+    "Cloudy": 3300,
+    "Sunny": 3300,
+    "Snowy": 3300
+  },
+  "missing_before": {
+    "Temperature": 0,
+    "Humidity": 0,
+    "Wind Speed": 0,
+    "Precipitation (%)": 0,
+    "Cloud Cover": 0,
+    "Atmospheric Pressure": 0,
+    "UV Index": 0,
+    "Season": 0,
+    "Visibility (km)": 0,
+    "Location": 0,
+    "Weather Type": 0
+  },
+  "duplicates_before": 0,
+  "quality_audit": [
+    {
+      "Atribut": "Humidity",
+      "Aturan": "harus 0-100",
+      "Jumlah tidak valid": 416,
+      "Tindakan": "clip ke batas"
+    },
+    {
+      "Atribut": "Precipitation (%)",
+      "Aturan": "harus 0-100",
+      "Jumlah tidak valid": 392,
+      "Tindakan": "clip ke batas"
+    },
+    {
+      "Atribut": "Temperature",
+      "Aturan": "harus -60 s/d 60",
+      "Jumlah tidak valid": 207,
+      "Tindakan": "jadikan NaN, imputasi median"
+    }
+  ],
+  "outlier_table": [
+    {
+      "Fitur": "Temperature",
+      "Batas bawah": -35.0,
+      "Batas atas": 69.0,
+      "Jumlah outlier": 0,
+      "Persen": 0.0,
+      "Keputusan": "-"
+    },
+    {
+      "Fitur": "Humidity",
+      "Batas bawah": 16.5,
+      "Batas atas": 124.5,
+      "Jumlah outlier": 0,
+      "Persen": 0.0,
+      "Keputusan": "-"
+    },
+    {
+      "Fitur": "Wind Speed",
+      "Batas bawah": -7.75,
+      "Batas atas": 26.25,
+      "Jumlah outlier": 404,
+      "Persen": 3.06,
+      "Keputusan": "Dipertahankan (RobustScaler)"
+    },
+    {
+      "Fitur": "Precipitation (%)",
+      "Batas bawah": -75.5,
+      "Batas atas": 176.5,
+      "Jumlah outlier": 0,
+      "Persen": 0.0,
+      "Keputusan": "-"
+    },
+    {
+      "Fitur": "Atmospheric Pressure",
+      "Batas bawah": 961.84,
+      "Batas atas": 1049.73,
+      "Jumlah outlier": 927,
+      "Persen": 7.02,
+      "Keputusan": "Dipertahankan (RobustScaler)"
+    },
+    {
+      "Fitur": "UV Index",
+      "Batas bawah": -8.0,
+      "Batas atas": 16.0,
+      "Jumlah outlier": 0,
+      "Persen": 0.0,
+      "Keputusan": "-"
+    },
+    {
+      "Fitur": "Visibility (km)",
+      "Batas bawah": -3.75,
+      "Batas atas": 14.25,
+      "Jumlah outlier": 383,
+      "Persen": 2.9,
+      "Keputusan": "Dipertahankan (RobustScaler)"
+    }
+  ],
+  "mutual_info": [
+    {
+      "Fitur": "Atmospheric Pressure",
+      "MI": 0.649110175334902
+    },
+    {
+      "Fitur": "Precipitation (%)",
+      "MI": 0.5339118126942901
+    },
+    {
+      "Fitur": "Temperature",
+      "MI": 0.525281096661268
+    },
+    {
+      "Fitur": "Visibility (km)",
+      "MI": 0.4516584352988844
+    },
+    {
+      "Fitur": "UV Index",
+      "MI": 0.43459002352630094
+    },
+    {
+      "Fitur": "Cloud Cover_clear",
+      "MI": 0.2793704139826161
+    },
+    {
+      "Fitur": "Humidity",
+      "MI": 0.27504965664622016
+    },
+    {
+      "Fitur": "Season_Winter",
+      "MI": 0.19876593005385246
+    },
+    {
+      "Fitur": "Cloud Cover_overcast",
+      "MI": 0.19267787568987987
+    },
+    {
+      "Fitur": "Wind Speed",
+      "MI": 0.14646507318276347
+    },
+    {
+      "Fitur": "Location_coastal",
+      "MI": 0.06119112912460504
+    },
+    {
+      "Fitur": "Season_Summer",
+      "MI": 0.04458714217207402
+    },
+    {
+      "Fitur": "Cloud Cover_partly cloudy",
+      "MI": 0.04320503964245327
+    },
+    {
+      "Fitur": "Season_Autumn",
+      "MI": 0.042923817185262475
+    },
+    {
+      "Fitur": "Season_Spring",
+      "MI": 0.041460628775529085
+    },
+    {
+      "Fitur": "Location_mountain",
+      "MI": 0.011447116384932454
+    },
+    {
+      "Fitur": "Location_inland",
+      "MI": 0.008686753416880327
+    },
+    {
+      "Fitur": "Cloud Cover_cloudy",
+      "MI": 5.638256367569705e-05
+    }
+  ],
+  "comparison": [
+    {
+      "Model": "Random Forest",
+      "CV F1": 0.916751999475531,
+      "Train Accuracy": 1.0,
+      "Test Accuracy": 0.9113636363636364,
+      "Precision": 0.9124395813107716,
+      "Recall": 0.9113636363636364,
+      "F1": 0.9115833844643022,
+      "ROC-AUC": 0.9930751645240282,
+      "Selisih Train-Test": 0.08863636363636362,
+      "Waktu Latih (s)": 1.03582763671875
+    },
+    {
+      "Model": "Hist Gradient Boosting",
+      "CV F1": 0.9151352361347902,
+      "Train Accuracy": 0.978030303030303,
+      "Test Accuracy": 0.9147727272727273,
+      "Precision": 0.9157355841304419,
+      "Recall": 0.9147727272727273,
+      "F1": 0.9149857195742409,
+      "ROC-AUC": 0.9934961355984083,
+      "Selisih Train-Test": 0.06325757575757573,
+      "Waktu Latih (s)": 0.9553642272949219
+    },
+    {
+      "Model": "Decision Tree",
+      "CV F1": 0.9119683760753748,
+      "Train Accuracy": 0.9618371212121212,
+      "Test Accuracy": 0.9090909090909091,
+      "Precision": 0.9093703390900378,
+      "Recall": 0.9090909090909092,
+      "F1": 0.9091464639319028,
+      "ROC-AUC": 0.9630163376186103,
+      "Selisih Train-Test": 0.05274621212121211,
+      "Waktu Latih (s)": 0.07716584205627441
+    },
+    {
+      "Model": "SVM (RBF)",
+      "CV F1": 0.9080080386940598,
+      "Train Accuracy": 0.9402462121212121,
+      "Test Accuracy": 0.9079545454545455,
+      "Precision": 0.9102975209466,
+      "Recall": 0.9079545454545455,
+      "F1": 0.9085021288681145,
+      "ROC-AUC": 0.9884498393021119,
+      "Selisih Train-Test": 0.03229166666666661,
+      "Waktu Latih (s)": 6.085785150527954
+    },
+    {
+      "Model": "KNN",
+      "CV F1": 0.8929009624264426,
+      "Train Accuracy": 1.0,
+      "Test Accuracy": 0.8893939393939394,
+      "Precision": 0.8912462446662044,
+      "Recall": 0.8893939393939394,
+      "F1": 0.8898719314125175,
+      "ROC-AUC": 0.9838590449954085,
+      "Selisih Train-Test": 0.1106060606060606,
+      "Waktu Latih (s)": 0.03812265396118164
+    },
+    {
+      "Model": "Logistic Regression",
+      "CV F1": 0.8714343665956477,
+      "Train Accuracy": 0.8724431818181818,
+      "Test Accuracy": 0.8678030303030303,
+      "Precision": 0.8687498327069716,
+      "Recall": 0.8678030303030302,
+      "F1": 0.8679777604017523,
+      "ROC-AUC": 0.9589416896235077,
+      "Selisih Train-Test": 0.004640151515151514,
+      "Waktu Latih (s)": 0.19606995582580566
+    }
+  ],
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        553,
+        67,
+        14,
+        26
+      ],
+      [
+        41,
+        566,
+        45,
+        8
+      ],
+      [
+        25,
+        12,
+        605,
+        18
+      ],
+      [
+        56,
+        25,
+        12,
+        567
+      ]
+    ],
+    "KNN": [
+      [
+        579,
+        58,
+        8,
+        15
+      ],
+      [
+        34,
+        590,
+        23,
+        13
+      ],
+      [
+        27,
+        18,
+        599,
+        16
+      ],
+      [
+        45,
+        27,
+        8,
+        580
+      ]
+    ],
+    "Decision Tree": [
+      [
+        589,
+        41,
+        11,
+        19
+      ],
+      [
+        29,
+        601,
+        14,
+        16
+      ],
+      [
+        18,
+        15,
+        602,
+        25
+      ],
+      [
+        19,
+        18,
+        15,
+        608
+      ]
+    ],
+    "SVM (RBF)": [
+      [
+        601,
+        45,
+        7,
+        7
+      ],
+      [
+        38,
+        602,
+        7,
+        13
+      ],
+      [
+        28,
+        18,
+        599,
+        15
+      ],
+      [
+        39,
+        16,
+        10,
+        595
+      ]
+    ],
+    "Random Forest": [
+      [
+        609,
+        35,
+        6,
+        10
+      ],
+      [
+        35,
+        598,
+        13,
+        14
+      ],
+      [
+        23,
+        17,
+        599,
+        21
+      ],
+      [
+        31,
+        15,
+        14,
+        600
+      ]
+    ],
+    "Hist Gradient Boosting": [
+      [
+        606,
+        36,
+        9,
+        9
+      ],
+      [
+        29,
+        606,
+        11,
+        14
+      ],
+      [
+        23,
+        18,
+        602,
+        17
+      ],
+      [
+        31,
+        15,
+        13,
+        601
+      ]
+    ]
+  },
+  "classification_report": {
+    "Cloudy": {
+      "precision": 0.8724928366762178,
+      "recall": 0.9227272727272727,
+      "f1-score": 0.8969072164948454,
+      "support": 660.0
+    },
+    "Rainy": {
+      "precision": 0.8992481203007519,
+      "recall": 0.906060606060606,
+      "f1-score": 0.9026415094339623,
+      "support": 660.0
+    },
+    "Snowy": {
+      "precision": 0.9477848101265823,
+      "recall": 0.9075757575757576,
+      "f1-score": 0.9272445820433437,
+      "support": 660.0
+    },
+    "Sunny": {
+      "precision": 0.9302325581395349,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.9195402298850575,
+      "support": 660.0
+    },
+    "accuracy": 0.9113636363636364,
+    "macro avg": {
+      "precision": 0.9124395813107716,
+      "recall": 0.9113636363636364,
+      "f1-score": 0.9115833844643022,
+      "support": 2640.0
+    },
+    "weighted avg": {
+      "precision": 0.9124395813107717,
+      "recall": 0.9113636363636364,
+      "f1-score": 0.9115833844643021,
+      "support": 2640.0
+    }
+  },
+  "feature_importance": [
+    {
+      "Fitur": "Temperature",
+      "Importance": 0.1999477176994277
+    },
+    {
+      "Fitur": "Season",
+      "Importance": 0.14919564059544552
+    },
+    {
+      "Fitur": "Cloud Cover",
+      "Importance": 0.08983715404179923
+    },
+    {
+      "Fitur": "Visibility (km)",
+      "Importance": 0.07636229833784869
+    },
+    {
+      "Fitur": "Precipitation (%)",
+      "Importance": 0.060519982791549465
+    },
+    {
+      "Fitur": "UV Index",
+      "Importance": 0.057300726674784586
+    },
+    {
+      "Fitur": "Wind Speed",
+      "Importance": 0.03307791913091551
+    },
+    {
+      "Fitur": "Atmospheric Pressure",
+      "Importance": 0.019866690242287044
+    },
+    {
+      "Fitur": "Location",
+      "Importance": 0.00018979765322686416
+    },
+    {
+      "Fitur": "Humidity",
+      "Importance": -0.0020828604691832675
+    }
+  ],
+  "interpretation": [
+    "Random Forest dipilih karena CV F1-macro tertinggi (0.917); F1-macro pada data uji 0.912 dan akurasi 0.911.",
+    "Fitur paling berpengaruh: Temperature, Season, Cloud Cover.",
+    "Kelas paling sulit diprediksi: Cloudy (F1 = 0.897).",
+    "Kesalahan terbanyak terjadi pada pasangan: Cloudy->Rainy (35), Rainy->Cloudy (35), Sunny->Cloudy (31).",
+    "Selisih akurasi latih-uji 0.089 menunjukkan model cenderung overfitting; model tetap dipilih karena performa uji terbaik/setara.",
+    "Skor terendah dimiliki Logistic Regression (F1 uji 0.868); hubungan fitur-target tidak sepenuhnya linear, sedangkan model pohon/ensemble menangkap interaksi antar fitur (mis. Cloud Cover x Season) dengan lebih baik."
+  ]
+}
